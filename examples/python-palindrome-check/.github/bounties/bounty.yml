@@ -1,0 +1,38 @@
+version: "0.1"
+bounty:
+  id: "palindrome-101"
+  issue_ref: "github:Yasuno-5555/Guild#2"
+  title: "Fix off-by-one error in palindrome checker"
+  description: "The palindrome checker incorrectly rejects single-character strings and empty strings as non-palindromes."
+  amount: "50.00"
+  currency: "USD"
+  difficulty: "easy"
+  expected_effort_hours: 1.0
+  tags:
+    - "python"
+    - "bug"
+claim_policy:
+  max_total_attempts: 3
+  max_concurrent_claims: 1
+  cooling_period_hours: 24
+  dispute_window_hours: 12
+agent_policy:
+  allow_autonomous: false
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "unit tests"
+      command: "cd examples/python-palindrome-check && python -m unittest discover -s tests"
+      timeout_seconds: 30
+  diff_limit:
+    max_files: 3
+    max_lines_added: 50
+    max_lines_removed: 20
+verification:
+  sandbox:
+    network: "none"
+    read_only_root: true
+    cpu_limit: "1"
+    memory_limit: "1g"
+payout:
+  trigger: "merge"
