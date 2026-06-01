@@ -1,0 +1,40 @@
+version: "0.1"
+bounty:
+  id: "typescript-parse-port-1"
+  issue_ref: "github:Yasuno-5555/Guild#3"
+  title: "Fix parsePort undefined handling"
+  description: "The parsePort utility function returns NaN when called with undefined input, instead of falling back to a default port. Add undefined/null handling and return a sensible default."
+  amount: "50.00"
+  currency: "USD"
+  difficulty: "easy"
+  expected_effort_hours: 1.0
+  tags:
+    - "typescript"
+    - "bug"
+    - "good first issue"
+claim_policy:
+  max_total_attempts: 5
+  max_concurrent_claims: 2
+  cooling_period_hours: 12
+  dispute_window_hours: 6
+agent_policy:
+  allow_autonomous: true
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "unit tests"
+      command: "cd examples/typescript-parse-port && npm ci && npx vitest run"
+      timeout_seconds: 120
+  diff_limit:
+    max_files: 5
+    max_lines_added: 30
+    max_lines_removed: 10
+verification:
+  sandbox:
+    network: "none"
+    read_only_root: true
+    cpu_limit: "1"
+    memory_limit: "1g"
+    image: "node:20-slim"
+payout:
+  trigger: "merge"
